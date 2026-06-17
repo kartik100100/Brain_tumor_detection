@@ -1,0 +1,14 @@
+{
+  "name": "neuroscan-ai-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A modern, clinical-yet-approachable landing page for an AI-powered brain tumor detection web app.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroScan AI - Deep Learning Brain Tumor Classification</title>
+  <meta name="description" content="State-of-the-art AI brain tumor classification landing page. Upload an MRI scan and use a deep learning model to instantly analyze for Glioma, Meningioma, Pituitary, or Healthy results.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="url(#logo-grad)" stroke-width="2"/>
+          <path d="M12 6V18M6 12H18M7.5 7.5L16.5 16.5M16.5 7.5L7.5 16.5" stroke="url(#logo-grad)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3" fill="#00f2fe" class="logo-pulse"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00f2fe"/>
+              <stop offset="1" stop-color="#4facfe"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">NEURO<span class="highlight">SCAN</span>.AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#demo" class="nav-link">Diagnostic Hub</a>
+        <a href="#how-it-works" class="nav-link">Workflow</a>
+        <a href="#tech-specs" class="nav-link">Model Specs</a>
+        <a href="#tumor-info" class="nav-link">Tumor Types</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#demo" class="btn btn-nav-cta">Run Diagnosis</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-clinical">
+            <span class="badge-dot"></span>
+            CLINICAL DEEP LEARNING MODEL
+          </div>
+          <h1 class="hero-title">
+            Classify Brain Tumors in Seconds with <span class="text-glow">Advanced AI</span>
+          </h1>
+          <p class="hero-subtitle">
+            An interactive neural network diagnostic assistant designed to analyze transverse, axial, and sagittal MRI scans. Instantly screen for Glioma, Meningioma, Pituitary tumors, or Healthy brain tissue.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">
+              <span>Try Interactive Scanner</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#tech-specs" class="btn btn-secondary">System Architecture</a>
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat-item">
+              <span class="hero-stat-num">96.8%</span>
+              <span class="hero-stat-label">Model Accuracy</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-num">4</span>
+              <span class="hero-stat-label">Target Classes</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-num">&lt; 2s</span>
+              <span class="hero-stat-label">Inference Speed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-panel">
+            <div class="radar-scan"></div>
+            <div class="crosshairs">
+              <div class="ch-tl"></div>
+              <div class="ch-tr"></div>
+              <div class="ch-bl"></div>
+              <div class="ch-br"></div>
+            </div>
+            <div class="visual-grid"></div>
+            <!-- Interactive brain visual SVG -->
+            <svg class="brain-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- Animated Neural Grid / Brain Structure -->
+              <path class="brain-outline" d="M100,20 C140,20 180,50 180,100 C180,140 145,175 100,180 C55,175 20,140 20,100 C20,50 60,20 100,20 Z" fill="none" stroke="rgba(0, 242, 254, 0.2)" stroke-width="2" stroke-dasharray="5,5"/>
+              <path class="brain-inner" d="M100,25 C130,25 170,55 170,100 C170,135 138,165 100,170 C62,165 30,135 30,100 C30,55 70,25 100,25 Z" fill="none" stroke="rgba(0, 242, 254, 0.4)" stroke-width="1.5"/>
+              <!-- Central dividing fissure -->
+              <line x1="100" y1="20" x2="100" y2="180" stroke="rgba(0, 242, 254, 0.3)" stroke-width="2"/>
+              <!-- Simulated glowing neural nodes -->
+              <g class="neural-nodes">
+                <circle cx="100" cy="50" r="4" fill="#00f2fe" class="pulse-node-1"/>
+                <circle cx="70" cy="80" r="3" fill="#4facfe" class="pulse-node-2"/>
+                <circle cx="130" cy="80" r="3" fill="#4facfe" class="pulse-node-3"/>
+                <circle cx="60" cy="120" r="4" fill="#00f2fe" class="pulse-node-4"/>
+                <circle cx="140" cy="120" r="4" fill="#00f2fe" class="pulse-node-5"/>
+                <circle cx="100" cy="150" r="3" fill="#4facfe" class="pulse-node-6"/>
+                <!-- Neural Connections -->
+                <line x1="100" y1="50" x2="70" y2="80" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1"/>
+                <line x1="100" y1="50" x2="130" y2="80" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1"/>
+                <line x1="70" y1="80" x2="60" y2="120" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1"/>
+                <line x1="130" y1="80" x2="140" y2="120" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1"/>
+                <line x1="60" y1="120" x2="100" y2="150" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1"/>
+                <line x1="140" y1="120" x2="100" y2="150" stroke="rgba(0, 242, 254, 0.2)" stroke-width="1"/>
+                <line x1="70" y1="80" x2="100" y2="150" stroke="rgba(0, 242, 254, 0.1)" stroke-width="1"/>
+                <line x1="130" y1="80" x2="100" y2="150" stroke="rgba(0, 242, 254, 0.1)" stroke-width="1"/>
+              </g>
+            </svg>
+            <div class="hud-labels">
+              <span class="hud-top-left">SYS_STATUS: ACTIVE</span>
+              <span class="hud-top-right">FPS: 60.00</span>
+              <span class="hud-bottom-left">GRID_REF: 47B-9X</span>
+              <span class="hud-bottom-right">CNN_LOCK: TRUE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Diagnosis Hub Section -->
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">DIAGNOSTIC HUB</div>
+          <h2 class="section-title">Interactive AI Scanner</h2>
+          <p class="section-subtitle">
+            Upload your own MRI image (PNG/JPG/DICOM format) or select one of our verified clinical presets below to simulate neural network classification.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Preset selector side-panel -->
+          <div class="preset-panel">
+            <h3 class="panel-title">
+              <svg class="panel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 11H5M19 11C20.1046 11 21 11.8954 21 13V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V13C3 11.8954 3.89543 11 5 11M19 11V5C19 3.89543 18.1046 3 17 3H7C5.89543 3 5 3.89543 5 5V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Clinical MRI Presets
+            </h3>
+            <p class="panel-desc">Click a scan to feed it directly into the classifier and observe the real-time inference process.</p>
+            
+            <div class="preset-cards">
+              <!-- Preset 1: Glioma -->
+              <button class="preset-card" data-preset="glioma">
+                <div class="preset-thumb">
+                  <img src="assets/glioma.png" alt="Glioma MRI Preset">
+                  <div class="preset-thumb-overlay"></div>
+                </div>
+                <div class="preset-info">
+                  <span class="preset-label">Sample 01: Glioma</span>
+                  <span class="preset-type text-danger">T1-weighted Contrast</span>
+                </div>
+              </button>
+
+              <!-- Preset 2: Meningioma -->
+              <button class="preset-card" data-preset="meningioma">
+                <div class="preset-thumb">
+                  <img src="assets/meningioma.png" alt="Meningioma MRI Preset">
+                  <div class="preset-thumb-overlay"></div>
+                </div>
+                <div class="preset-info">
+                  <span class="preset-label">Sample 02: Meningioma</span>
+                  <span class="preset-type text-warning">T2-weighted Axial</span>
+                </div>
+              </button>
+
+              <!-- Preset 3: Pituitary -->
+              <button class="preset-card" data-preset="pituitary">
+                <div class="preset-thumb">
+                  <img src="assets/pituitary.png" alt="Pituitary MRI Preset">
+                  <div class="preset-thumb-overlay"></div>
+                </div>
+                <div class="preset-info">
+                  <span class="preset-label">Sample 03: Pituitary</span>
+                  <span class="preset-type text-info">Sagittal T1</span>
+                </div>
+              </button>
+
+              <!-- Preset 4: Healthy -->
+              <button class="preset-card" data-preset="healthy">
+                <div class="preset-thumb">
+                  <img src="assets/healthy.png" alt="Healthy MRI Preset">
+                  <div class="preset-thumb-overlay"></div>
+                </div>
+                <div class="preset-info">
+                  <span class="preset-label">Sample 04: Healthy</span>
+                  <span class="preset-type text-success">Axial Normal Slice</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Diagnostic HUD Console -->
+          <div class="diagnostic-console">
+            <!-- State 1: Empty Upload State -->
+            <div id="dropzone" class="upload-dropzone">
+              <input type="file" id="file-input" class="file-input" accept="image/png, image/jpeg, image/jpg, .dcm">
+              <div class="dropzone-glow"></div>
+              <div class="dropzone-content">
+                <div class="upload-icon-container">
+                  <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="url(#upload-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 15V16C3 18.2091 4.79086 20 7 20H17C19.2091 20 21 18.2091 21 16V15" stroke="url(#upload-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 3C7.5 3 5 5.5 5 10C5 10.5 5.2 11 5.5 11.5" stroke="url(#upload-grad)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M12 3C16.5 3 19 5.5 19 10C19 10.5 18.8 11 18.5 11.5" stroke="url(#upload-grad)" stroke-width="1.5" stroke-linecap="round"/>
+                    <defs>
+                      <linearGradient id="upload-grad" x1="3" y1="3" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00f2fe"/>
+                        <stop offset="1" stop-color="#4facfe"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <h4>Drag & Drop MRI Image</h4>
+                <p class="upload-sub">Supports DICOM (.dcm), PNG, or JPG formats</p>
+                <div class="upload-divider">
+                  <span>OR</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('file-input').click()">Browse Files</button>
+              </div>
+            </div>
+
+            <!-- State 2: Processing and Analysis HUD -->
+            <div id="analysis-hud" class="analysis-hud hidden">
+              <div class="analysis-visual-container">
+                <div class="hud-scan-overlay"></div>
+                <div class="scan-laser-line"></div>
+                <img id="hud-preview-img" src="" alt="MRI Preview">
+                <div class="hud-telemetry-overlay">
+                  <div class="telemetry-bar">
+                    <span class="telemetry-ref">CH: T1-AXIAL</span>
+                    <span class="telemetry-zoom">ZOOM: 100%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="analysis-console-logs">
+                <div class="console-header">
+                  <span class="console-title">INTELLIGENT DIAGNOSTIC CORE v2.4</span>
+                  <span class="console-status pulsing-text">PROCESSING...</span>
+                </div>
+                <div class="console-output" id="console-output">
+                  <!-- Generated dynamically via JS -->
+                </div>
+                <div class="console-progress-container">
+                  <div class="console-progress-bar" id="console-progress"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- State 3: Results Display Card -->
+            <div id="results-card" class="results-card hidden">
+              <div class="results-grid">
+                <!-- Scan preview left side -->
+                <div class="results-visual">
+                  <div class="result-image-wrapper">
+                    <img id="result-preview-img" src="" alt="MRI Analysis Result">
+                    <div class="result-heatmap-overlay" id="heatmap"></div>
+                  </div>
+                  <div class="result-meta">
+                    <div class="meta-item">
+                      <span class="meta-lbl">Scan Resolution</span>
+                      <span class="meta-val" id="result-resolution">512 × 512 px</span>
+                    </div>
+                    <div class="meta-item">
+                      <span class="meta-lbl">File Type</span>
+                      <span class="meta-val" id="result-filetype">image/png</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Analysis details right side -->
+                <div class="results-details">
+                  <div class="diagnostic-badge" id="diagnostic-badge-element">
+                    <svg class="badge-icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>DIAGNOSIS REPORT GENERATED</span>
+                  </div>
+
+                  <h3 class="result-headline" id="result-class-name">Meningioma Tumor</h3>
+                  
+                  <div class="confidence-container">
+                    <div class="confidence-info">
+                      <span class="confidence-label">Model Confidence</span>
+                      <span class="confidence-value" id="result-confidence-pct">98.4%</span>
+                    </div>
+                    <div class="confidence-track">
+                      <div class="confidence-fill" id="result-confidence-fill" style="width: 98.4%"></div>
+                    </div>
+                  </div>
+
+                  <div class="result-description">
+                    <h4 class="description-heading">Diagnostic Summary</h4>
+                    <p id="result-description-text">
+                      The Convolutional Neural Network detected high-probability morphological indicators consistent with a Meningioma tumor. Meningiomas are typically slow-growing, benign central nervous system tumors arising from the meningeal layers surrounding the brain and spinal cord.
+                    </p>
+                  </div>
+
+                  <!-- Critical Alert Badge -->
+                  <div class="clinical-warning-box" id="clinical-warning-box">
+                    <svg class="warning-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 9V14M12 17.01L12.01 16.9989M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="warning-text-container">
+                      <h5>Disclaimer & Next Steps</h5>
+                      <p>This diagnosis was generated by an academic Convolutional Neural Network model and should NOT be used as a substitute for professional medical advice, consultation, or treatment. Please refer this image and report to a board-certified radiologist or oncologist.</p>
+                    </div>
+                  </div>
+
+                  <div class="result-actions">
+                    <button class="btn btn-primary btn-block" id="btn-reset">
+                      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4V9H4.582M20 20V15H19.418M19.418 15C18.2504 16.643 16.5779 17.8466 14.6548 18.4316C12.7316 19.0166 10.6616 18.9526 8.77708 18.2492C6.89252 17.5458 5.29294 16.2415 4.22744 14.5323C3.16194 12.8231 2.68962 10.8035 2.8837 8.78854M4.582 9C5.74958 7.35696 7.42214 6.1534 9.34524 5.56842C11.2683 4.98344 13.3384 5.04743 15.2229 5.75083C17.1075 6.45423 18.7071 7.75848 19.7726 9.46771C20.8381 11.1769 21.3104 13.1965 21.1163 15.2115" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Analyze Another Scan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="workflow-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">THE PIPELINE</div>
+          <h2 class="section-title">End-to-End Visual Workflow</h2>
+          <p class="section-subtitle">Learn how a raw DICOM or PNG brain MRI scan is ingested, processed, and analyzed by the artificial intelligence model.</p>
+        </div>
+
+        <div class="workflow-steps">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon-wrapper">
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 16V17C4 18.6569 5.34315 20 7 20H17C18.6569 20 20 18.6569 20 17V16M16 12L12 8M12 8L8 12M12 8V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Image Ingestion</h4>
+            <p>Upload a standard cranial MRI slice. The app accepts common pixel formats (JPG/PNG) and DICOM datasets.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon-wrapper">
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" fill="#00f2fe"/>
+              </svg>
+            </div>
+            <h4>Preprocessing</h4>
+            <p>Slices are automatically normalized, cropped to focal regions of interest, and resized to the target tensor dimension of 224×224.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon-wrapper">
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 20L14 4M18 8L22 12L18 16M6 16L2 12L6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>CNN Inference</h4>
+            <p>A deep Convolutional Neural Network (CNN) extracts high-dimensional spatial feature maps through multi-layered convolutional filters.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-icon-wrapper">
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 19V5M12 19V11M15 19V15M21 19H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Softmax Classification</h4>
+            <p>The final Softmax layer converts spatial feature logits into confidence probabilities distributed among four classification targets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Tech Specs Section -->
+    <section id="tech-specs" class="specs-section">
+      <div class="container specs-container">
+        <div class="specs-content">
+          <div class="section-tag">ENGINE SPECS</div>
+          <h2 class="section-title">Model Architecture & Dataset</h2>
+          <p class="section-subtitle">
+            Built using transfer learning with a modified VGG16 base architecture and fine-tuned on clinical dataset parameters. Optimizations include dropout regularization and dynamic learning rate decay.
+          </p>
+
+          <div class="specs-list">
+            <div class="spec-list-item">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 13L9 17L19 7" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Fine-Tuned Transfer Learning</strong>
+                <span>Weights initialized from ImageNet and retrained on clinical cranial scan modalities.</span>
+              </div>
+            </div>
+
+            <div class="spec-list-item">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 13L9 17L19 7" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Robust Data Augmentation</strong>
+                <span>Scans underwent random horizontal flips, rotations (±15°), and zoom scaling to prevent overfitting.</span>
+              </div>
+            </div>
+
+            <div class="spec-list-item">
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 13L9 17L19 7" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Softmax Multi-Class Output</strong>
+                <span>Outputs complete confidence vectors showing individual score probability maps for all classes.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-val">96.8%</div>
+            <div class="stat-lbl">Validation Accuracy</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 11H5M19 11C20.1046 11 21 11.8954 21 13V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V13C3 11.8954 3.89543 11 5 11M19 11V5C19 3.89543 18.1046 3 17 3H7C5.89543 3 5 3.89543 5 5V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-val">3,264</div>
+            <div class="stat-lbl">Clinical MRI Training Dataset</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-val">4</div>
+            <div class="stat-lbl">Target Diagnostic Classes</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 10V3L4 14H12V21L21 10H13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-val">1.84s</div>
+            <div class="stat-lbl">Mean Latency Per Inference</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tumor Info Grid Section -->
+    <section id="tumor-info" class="tumor-info-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">EDUCATION</div>
+          <h2 class="section-title">Cranial Tumor Classifications</h2>
+          <p class="section-subtitle">Understanding the clinical characteristics, locations, and biological profiles of the target categories.</p>
+        </div>
+
+        <div class="tumor-grid">
+          <!-- Card 1: Glioma -->
+          <div class="tumor-card card-glioma">
+            <div class="card-glow"></div>
+            <div class="tumor-card-header">
+              <div class="tumor-badge danger">GLIOMA</div>
+              <svg class="tumor-card-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9V11M12 15H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#ff4e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Glioma Tumor</h4>
+            <p class="tumor-card-one-liner">Primary brain tumors originating in the supportive glial cells of the brain tissue.</p>
+            <div class="tumor-card-specs">
+              <div class="spec-row">
+                <span class="spec-lbl">Inception Origin</span>
+                <span class="spec-val">Astrocytes, Oligodendrocytes</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Growth Profile</span>
+                <span class="spec-val">Aggressive / Infiltrative</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Prevalence Rate</span>
+                <span class="spec-val">~33% of primary brain tumors</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Meningioma -->
+          <div class="tumor-card card-meningioma">
+            <div class="card-glow"></div>
+            <div class="tumor-card-header">
+              <div class="tumor-badge warning">MENINGIOMA</div>
+              <svg class="tumor-card-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9V11M12 15H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#f9d423" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Meningioma Tumor</h4>
+            <p class="tumor-card-one-liner">Extradural slow-growing tumors arising from the meningeal membranes wrapping the brain.</p>
+            <div class="tumor-card-specs">
+              <div class="spec-row">
+                <span class="spec-lbl">Inception Origin</span>
+                <span class="spec-val">Arachnoid Cap Cells</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Growth Profile</span>
+                <span class="spec-val">Typically benign, slow expansion</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Prevalence Rate</span>
+                <span class="spec-val">~37% of primary brain tumors</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Pituitary -->
+          <div class="tumor-card card-pituitary">
+            <div class="card-glow"></div>
+            <div class="tumor-card-header">
+              <div class="tumor-badge info">PITUITARY</div>
+              <svg class="tumor-card-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9V11M12 15H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Pituitary Tumor</h4>
+            <p class="tumor-card-one-liner">Growth occurring inside the pituitary gland at the base of the skull, impacting endocrine metrics.</p>
+            <div class="tumor-card-specs">
+              <div class="spec-row">
+                <span class="spec-lbl">Inception Origin</span>
+                <span class="spec-val">Adenohypophysis endocrine tissue</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Growth Profile</span>
+                <span class="spec-val">Benign adenoma, hormonal impact</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Prevalence Rate</span>
+                <span class="spec-val">~15% of intracranial neoplasms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Healthy -->
+          <div class="tumor-card card-healthy">
+            <div class="card-glow"></div>
+            <div class="tumor-card-header">
+              <div class="tumor-badge success">NORMAL</div>
+              <svg class="tumor-card-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#38ef7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Healthy Tissue</h4>
+            <p class="tumor-card-one-liner">Cranial structure with normal physiological boundaries, showing clear cerebrospinal fluid paths.</p>
+            <div class="tumor-card-specs">
+              <div class="spec-row">
+                <span class="spec-lbl">Cerebral Hemispheres</span>
+                <span class="spec-val">Symmetrical, non-deviated midline</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Ventricles</span>
+                <span class="spec-val">Normal volume and contour</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Mass Effect</span>
+                <span class="spec-val">None present</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Academic Disclaimer & About -->
+    <section class="disclaimer-section">
+      <div class="container">
+        <div class="disclaimer-alert-card">
+          <div class="disclaimer-card-glow"></div>
+          <div class="disclaimer-icon-wrapper">
+            <svg class="disclaimer-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 9V14M12 17.01L12.01 16.9989M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21Z" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="disclaimer-text">
+            <h3>Academic Research Initiative & Clinical Disclaimer</h3>
+            <p>
+              This web-based brain tumor detector represents an academic computer-vision research project using Deep Convolutional Neural Networks. The system does not incorporate certified clinical diagnostic pipelines, medical advice databases, or physician reviews. 
+            </p>
+            <p>
+              Cranial scans processed by this neural network are subject to simulation variance, image quality fluctuations, and artifact anomalies. <strong>Under no circumstances should this platform be used to make diagnostic clinical decisions, alter medical treatment regimes, or bypass direct evaluation by qualified medical personnel.</strong>
+            </p>
+            <div class="disclaimer-meta-info">
+              <span><strong>Model Engine:</strong> TensorFlow / Keras fine-tuned VGG16</span>
+              <span class="meta-dot"></span>
+              <span><strong>Dataset Modality:</strong> Kaggle Brain Tumor MRI Multiclass (3.2k images)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#00f2fe" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3" fill="#00f2fe"/>
+          </svg>
+          <span class="logo-text">NEURO<span class="highlight">SCAN</span>.AI</span>
+        </div>
+        <p class="footer-desc">Next-generation medical imaging analysis using advanced convolutional neural networks.</p>
+        <span class="copyright">&copy; 2026 NeuroScan AI. All rights reserved. Created for research purposes.</span>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-column">
+          <span class="footer-col-title">Documentation</span>
+          <a href="#how-it-works" class="footer-link">Pipeline Overview</a>
+          <a href="#tech-specs" class="footer-link">Model Fine-Tuning</a>
+          <a href="https://github.com" target="_blank" class="footer-link">GitHub Repository</a>
+        </div>
+        <div class="footer-column">
+          <span class="footer-col-title">Contact & Legal</span>
+          <a href="#" class="footer-link">Academic Research Desk</a>
+          <a href="#" class="footer-link">Clinical Guidelines</a>
+          <a href="#" class="footer-link">Data Security Protocol</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
